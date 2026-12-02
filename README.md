@@ -12,8 +12,6 @@ KINETIK explores the intersection of digital design, visual storytelling, and in
 
 ## Overview
 
-## Overview
-
 KINETIK is an independently designed and developed website concept for a fictional creative technology studio.
 
 The project involved developing the visual direction, structuring the user experience, building responsive page layouts, creating CSS-driven visual effects, and refining the experience through accessibility and cross-device testing.
