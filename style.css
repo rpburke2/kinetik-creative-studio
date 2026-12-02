@@ -1,0 +1,1439 @@
+/* =====================================================
+   KINETIK — CREATIVE TECHNOLOGY STUDIO
+   Main Stylesheet
+   ===================================================== */
+
+/* =====================================================
+   01. DESIGN SYSTEM / GLOBAL VARIABLES
+   ===================================================== */
+
+:root {
+  /* Brand Colors */
+  --color-bg: #101014;
+  --color-bg-secondary: #19191f;
+  --color-surface: #222229;
+  --color-accent: #c7ff3d;
+  --color-accent-dark: #a6dc21;
+
+  /* Text Colors */
+  --color-text: #f4f4f0;
+  --color-text-muted: #99999f;
+  --color-text-dark: #101014;
+
+  /* Typography */
+  --font-main: "Space Grotesk", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  /* Layout */
+  --container-width: 1440px;
+  --page-padding: clamp(24px, 6vw, 100px);
+
+  /* Animation */
+  --transition-fast: 0.25s ease;
+  --transition-smooth: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =====================================================
+   02. RESET / GLOBAL STYLES
+   ===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-bg);
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-text-dark);
+}
+
+section {
+  width: 100%;
+  position: relative;
+}
+
+.section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0 24px 18px;
+}
+
+/* =====================================================
+   03. NAVIGATION
+   ===================================================== */
+
+.site-header {
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: 28px var(--page-padding);
+}
+
+.navbar {
+  max-width: var(--container-width);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+}
+
+.logo span {
+  color: var(--color-accent);
+  font-size: 12px;
+  vertical-align: top;
+  margin-left: 3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+}
+
+.nav-links a,
+.nav-cta {
+  font-size: 13px;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.nav-links a:hover {
+  color: var(--color-accent);
+}
+
+.nav-cta {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 12px 18px;
+  border-radius: 3px;
+  transition: all var(--transition-fast);
+}
+
+.nav-cta:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-dark);
+}
+
+.nav-cta span {
+  margin-left: 10px;
+}
+
+/* =====================================================
+   04. HERO SECTION
+   ===================================================== */
+
+.hero {
+  min-height: 100vh;
+  padding: 190px var(--page-padding) 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-content {
+  max-width: var(--container-width);
+  width: 100%;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-intro {
+  animation: hero-headline-enter 1s ease-out both;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 132px);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.92;
+  max-width: 1100px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 span {
+  color: var(--color-accent);
+  display: block;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-top: 65px;
+  max-width: 950px;
+}
+
+.hero-description {
+  color: var(--color-text-muted);
+  font-size: 16px;
+  max-width: 400px;
+  line-height: 1.7;
+}
+
+.text-link {
+  font-size: 13px;
+  border-bottom: 1px solid var(--color-accent);
+  padding-bottom: 8px;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.text-link:hover {
+  color: var(--color-accent);
+}
+
+.text-link span {
+  color: var(--color-accent);
+  margin-left: 12px;
+}
+
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 90px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+/* =====================================================
+   05. HERO ABSTRACT ARTWORK
+   ===================================================== */
+
+.hero-visual {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: 7%;
+  top: 23%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.visual-orbit {
+  position: absolute;
+  border: 1px solid rgba(199, 255, 61, 0.45);
+  border-radius: 50%;
+  inset: 0;
+}
+
+.orbit-one {
+  transform: rotateX(65deg) rotateZ(25deg);
+  animation: orbit-one 12s linear infinite;
+}
+
+.orbit-two {
+  transform: rotateY(65deg) rotateZ(-25deg);
+  border-color: rgba(199, 255, 61, 0.25);
+  animation: orbit-two 16s linear infinite;
+}
+
+.orbit-three {
+  inset: 65px;
+  transform: rotateX(65deg) rotateZ(45deg);
+  border-color: rgba(255, 255, 255, 0.2);
+  animation: orbit-one 20s linear infinite reverse;
+}
+
+.visual-core {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-accent);
+  border-radius: 35% 65% 60% 40%;
+  box-shadow:
+    0 0 50px rgba(199, 255, 61, 0.3),
+    0 0 120px rgba(199, 255, 61, 0.12);
+  animation: core-morph 7s ease-in-out infinite alternate;
+}
+
+.visual-label {
+  position: absolute;
+  bottom: 10px;
+  right: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+@keyframes orbit-one {
+  from {
+    transform: rotateX(65deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(65deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-two {
+  from {
+    transform: rotateY(65deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateY(65deg) rotateZ(360deg);
+  }
+}
+
+@keyframes core-morph {
+  0% {
+    border-radius: 35% 65% 60% 40%;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+  100% {
+    border-radius: 65% 35% 35% 65%;
+    transform: translate(-50%, -50%) rotate(45deg) scale(1.15);
+  }
+}
+
+/* =====================================================
+   06. STUDIO INTRODUCTION
+   ===================================================== */
+
+.studio-intro {
+  padding: 150px var(--page-padding);
+  background: var(--color-bg-secondary);
+}
+
+.studio-intro h2 {
+  font-size: clamp(42px, 6vw, 85px);
+  line-height: 1.05;
+  letter-spacing: -0.075em;
+  max-width: 1000px;
+  margin-top: 90px;
+}
+
+.studio-intro h2 span {
+  color: var(--color-accent);
+  display: block;
+}
+
+.intro-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 70px;
+}
+
+.intro-description {
+  max-width: 350px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  flex-shrink: 0;
+}
+
+.intro-description p + p {
+  margin-top: 20px;
+}
+
+/* =====================================================
+   07. FEATURED WORK
+   ===================================================== */
+
+.featured-work {
+  padding: 150px var(--page-padding);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin: 80px 0 60px;
+}
+
+.section-heading h2 {
+  font-size: clamp(45px, 7vw, 100px);
+  letter-spacing: -0.08em;
+  line-height: 0.95;
+}
+
+.section-heading p {
+  max-width: 220px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.project-card {
+  margin-bottom: 100px;
+}
+
+.project-image {
+  width: 100%;
+  height: clamp(320px, min(58vw, 58vh), 720px);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.project-image-one {
+  background: #c4ff49;
+}
+
+.project-image-two {
+  background: #ff704f;
+}
+
+.project-image-three {
+  background: #aaa0ff;
+}
+
+.project-artwork {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-artwork > span {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #101014;
+  z-index: 2;
+}
+
+.artwork-shape {
+  width: 280px;
+  height: 280px;
+  background: #101014;
+  border-radius: 45% 55% 70% 30%;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-image:hover .artwork-shape {
+  transform: rotate(35deg) scale(1.2);
+}
+
+.artwork-two .artwork-shape {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: #f4f4f0;
+  box-shadow: 35px 35px 0 #101014;
+}
+
+.artwork-three .artwork-shape {
+  width: 220px;
+  height: 320px;
+  border-radius: 100px;
+  background: #101014;
+  transform: rotate(30deg);
+}
+
+.project-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 25px;
+  gap: 30px;
+}
+
+.project-category {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.project-info h3 {
+  font-size: clamp(26px, 4vw, 45px);
+  letter-spacing: -0.06em;
+}
+
+.project-info p:not(.project-category) {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: 8px;
+}
+
+.project-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* =====================================================
+   08. SERVICES
+   ===================================================== */
+
+.services {
+  padding: 150px var(--page-padding);
+  background: var(--color-bg-secondary);
+}
+
+.services-heading {
+  max-width: 950px;
+  margin: 90px 0;
+}
+
+.services-heading h2 {
+  font-size: clamp(45px, 7vw, 95px);
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+
+.service-item {
+  display: grid;
+  grid-template-columns: 80px 1fr 40px;
+  align-items: center;
+  gap: 30px;
+  padding: 35px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  transition: padding var(--transition-smooth);
+}
+
+.service-item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.service-item:hover {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.service-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-accent);
+}
+
+.service-content h3 {
+  font-size: clamp(22px, 3vw, 36px);
+  letter-spacing: -0.05em;
+}
+
+.service-content p {
+  max-width: 480px;
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.service-arrow {
+  font-size: 25px;
+  color: var(--color-accent);
+  transition: transform var(--transition-fast);
+}
+
+.service-item:hover .service-arrow {
+  transform: translate(5px, -5px);
+}
+
+/* =====================================================
+   09. PHILOSOPHY
+   ===================================================== */
+
+.philosophy {
+  padding: 150px var(--page-padding);
+  overflow: hidden;
+}
+
+.philosophy-content {
+  padding: 120px 0 40px;
+  max-width: 1100px;
+}
+
+.philosophy h2 {
+  font-size: clamp(55px, 9vw, 125px);
+  line-height: 0.95;
+  letter-spacing: -0.085em;
+}
+
+.philosophy h2 span {
+  color: var(--color-accent);
+  display: block;
+}
+
+.philosophy-description {
+  max-width: 450px;
+  margin-top: 50px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
+
+/* =====================================================
+   10. CONTACT
+   ===================================================== */
+
+.contact {
+  background: var(--color-accent);
+  color: var(--color-text-dark);
+  padding: 120px var(--page-padding);
+}
+
+.contact .section-label {
+  color: rgba(16, 16, 20, 0.65);
+  border-color: rgba(16, 16, 20, 0.25);
+}
+
+.contact-content {
+  padding: 100px 0 40px;
+}
+
+.contact .eyebrow {
+  color: rgba(16, 16, 20, 0.7);
+}
+
+.contact h2 {
+  font-size: clamp(55px, 10vw, 140px);
+  line-height: 0.9;
+  letter-spacing: -0.09em;
+}
+
+.contact h2 span {
+  display: block;
+}
+
+.contact-link {
+  display: inline-block;
+  margin-top: 55px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-text-dark);
+  font-size: 15px;
+  font-weight: 600;
+  transition: opacity var(--transition-fast);
+}
+
+.contact-link:hover {
+  opacity: 0.55;
+}
+
+.contact-link span {
+  margin-left: 20px;
+}
+
+/* =====================================================
+   11. FOOTER
+   ===================================================== */
+
+.site-footer {
+  padding: 55px var(--page-padding) 25px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding-bottom: 55px;
+}
+
+.footer-top p {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  max-width: 250px;
+}
+
+.back-to-top {
+  font-size: 12px;
+  transition: color var(--transition-fast);
+}
+
+.back-to-top:hover {
+  color: var(--color-accent);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.06em;
+}
+
+
+/* =====================================================
+   12. RESPONSIVE DESIGN — TABLETS
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .hero-visual {
+        width: 300px;
+        height: 300px;
+        right: 0;
+        top: 25%;
+        opacity: 0.5;
+    }
+
+    .intro-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 35px;
+    }
+
+    .intro-description {
+        max-width: 550px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .story-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .story-visual {
+        position: relative;
+        top: auto;
+        height: 45vh;
+        min-height: 300px;
+    }
+
+    .story-step {
+        min-height: auto;
+        padding: 4rem 0;
+    }
+
+    .project-card {
+        flex-basis: 85vw;
+        width: 85vw;
+    }
+}
+
+
+/* =====================================================
+   13. RESPONSIVE DESIGN — MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+  :root {
+    --page-padding: 22px;
+  }
+
+  .site-header {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-cta {
+    font-size: 11px;
+    padding: 10px 12px;
+  }
+
+  .hero {
+    min-height: 850px;
+    padding-top: 150px;
+  }
+
+  .hero h1 {
+    font-size: clamp(49px, 12vw, 72px);
+  }
+
+  .hero-visual {
+    width: 230px;
+    height: 230px;
+    top: 47%;
+    right: -40px;
+    opacity: 0.35;
+  }
+
+  .visual-core {
+    width: 90px;
+    height: 90px;
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    margin-top: 45px;
+  }
+
+  .hero-description {
+    max-width: 310px;
+    font-size: 14px;
+  }
+
+  .hero-footer {
+    margin-top: 80px;
+    font-size: 8px;
+  }
+
+  .studio-intro,
+  .featured-work,
+  .services,
+  .philosophy {
+    padding-top: 90px;
+    padding-bottom: 90px;
+  }
+
+  .studio-intro h2 {
+    margin-top: 55px;
+  }
+
+  .section-label {
+    font-size: 8px;
+  }
+
+  .project-card {
+    margin-bottom: 65px;
+  }
+
+  .project-info {
+    align-items: flex-start;
+  }
+
+  .project-number {
+    font-size: 9px;
+  }
+
+  .project-image {
+    height: 320px;
+  }
+
+  .artwork-shape {
+    width: 180px;
+    height: 180px;
+  }
+
+  .service-item {
+    grid-template-columns: 35px 1fr 25px;
+    gap: 15px;
+    padding: 25px 0;
+  }
+
+  .service-content p {
+    font-size: 12px;
+  }
+
+  .philosophy-content {
+    padding-top: 75px;
+  }
+
+  .contact {
+    padding-top: 85px;
+    padding-bottom: 85px;
+  }
+
+  .contact-content {
+    padding-top: 75px;
+  }
+
+  .footer-top {
+    flex-wrap: wrap;
+  }
+
+  .footer-top p {
+    order: 3;
+    width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+    .story-visual {
+    width: 100%;
+    height: 320px;
+    min-height: 320px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+}
+
+/* =====================================================
+   14. ACCESSIBILITY — REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================
+   15. SCROLL-DRIVEN ANIMATIONS
+   ===================================================== */
+
+/* -----------------------------------------------------
+   HERO — FADE AND MOVE AS THE PAGE SCROLLS
+   ----------------------------------------------------- */
+
+@supports (animation-timeline: scroll()) {
+  .hero-scroll-content {
+    animation: hero-content-scroll linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 550px;
+  }
+
+  .hero-scroll-visual {
+    animation: hero-visual-scroll linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 700px;
+  }
+}
+
+@keyframes hero-content-scroll {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+}
+
+@keyframes hero-visual-scroll {
+  from {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  to {
+    opacity: 0.15;
+    transform: scale(0.65) rotate(25deg);
+  }
+}
+
+/* -----------------------------------------------------
+   KINETIK APPROACH — STICKY VISUAL AND REVEALING TEXT
+   ----------------------------------------------------- */
+
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vw;
+  align-items: start;
+}
+
+.story-visual {
+  position: sticky;
+  top: 15vh;
+  height: 70vh;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 65%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(199, 255, 61, 0.35);
+    border-radius: 50%;
+    translate: -50% -50%;
+}
+
+.story-orbit-one {
+  transform: rotate(25deg) scaleY(0.55);
+  animation: orbit-rotate-one 24s linear infinite;
+}
+
+.story-orbit-two {
+  transform: rotate(-35deg) scaleY(0.7);
+  animation: orbit-rotate-two 30s linear infinite;
+}
+
+.story-object {
+  width: 150px;
+  height: 150px;
+  background-color: #c7ff3d;
+  border-radius: 35%;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  animation: story-object-morph 8s ease-in-out infinite alternate;
+}
+
+.story-visual-label {
+  position: absolute;
+  bottom: -2%;
+  z-index: 3;
+  padding: 8px 12px;
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.story-content {
+  padding: 8vh 24px;
+}
+
+.story-step {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8vh 0;
+}
+
+.story-number {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-bottom: 1.5rem;
+}
+
+.story-step h2 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 0.95;
+  margin-bottom: 1.5rem;
+}
+
+.story-step h2 span {
+  color: var(--color-accent);
+}
+
+.story-step p {
+  max-width: 420px;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+@keyframes story-object-morph {
+  0% {
+    border-radius: 35% 65% 60% 40%;
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    border-radius: 60% 40% 35% 65%;
+    transform: rotate(90deg) scale(1.18);
+  }
+
+  100% {
+    border-radius: 65% 35% 35% 65%;
+    transform: rotate(180deg) scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .story-step {
+    animation: none;
+  }
+}
+
+@keyframes story-step-reveal {
+  from {
+    opacity: 0.2;
+    transform: translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -----------------------------------------------------
+   FEATURED WORK — HORIZONTAL PROJECT SHOWCASE
+   ----------------------------------------------------- */
+
+.project-showcase {
+  height: 400vh;
+  position: relative;
+  view-timeline-name: --project-scroll;
+  view-timeline-axis: block;
+}
+
+.project-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(40px, 6vh, 80px) 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.project-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3vw;
+  width: max-content;
+  padding: 0 10vw;
+  will-change: transform;
+}
+
+.project-card {
+  flex: 0 0 58vw;
+  width: 58vw;
+  max-width: 900px;
+  margin: 0;
+}
+
+@supports (animation-timeline: view()) {
+  .project-track {
+    animation: project-horizontal-scroll linear both;
+    animation-timeline: --project-scroll;
+    animation-range: entry 100% exit 0%;
+  }
+}
+
+@keyframes project-horizontal-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-100% + 95vw));
+  }
+}
+
+
+/* =====================================================
+   KINETIK APPROACH — MOBILE VISUAL ADJUSTMENTS
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .story-visual {
+    height: 55vh;
+    min-height: 300px;
+    overflow: hidden;
+  }
+
+  .story-object {
+    width: 125px;
+    height: 125px;
+  }
+
+  .story-orbit {
+    width: 75%;
+  }
+}
+
+/* =====================================================
+   KINETIK APPROACH — TABLET VISUAL ADJUSTMENTS
+   ===================================================== */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .story-visual {
+    height: 60vh;
+    min-height: 350px;
+  }
+
+  .story-object {
+    width: 125px;
+    height: 125px;
+  }
+
+  .story-orbit {
+    width: 55%;
+  }
+}
+
+@keyframes orbit-rotate-one {
+  from {
+    transform: rotate(25deg) scaleY(0.55);
+  }
+
+  to {
+    transform: rotate(385deg) scaleY(0.55);
+  }
+}
+
+@keyframes orbit-rotate-two {
+  from {
+    transform: rotate(-35deg) scaleY(0.7);
+  }
+
+  to {
+    transform: rotate(-395deg) scaleY(0.7);
+  }
+}
+
+@keyframes hero-headline-enter {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   HERO VISUAL — MOBILE ADJUSTMENTS
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .hero-visual {
+    position: relative;
+    width: min(260px, 75vw);
+    height: auto;
+    aspect-ratio: 1;
+    right: auto;
+    top: auto;
+    align-self: center;
+    margin: 25px auto;
+  }
+}
+
+/* =====================================================
+   FEATURED WORK — MOBILE LAYOUT
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .project-showcase {
+    height: auto;
+    view-timeline-name: none;
+  }
+
+  .project-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+    padding: 40px 0;
+    overflow: visible;
+  }
+
+  .project-track {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: 100%;
+    padding: 0 24px;
+    gap: 60px;
+    transform: none;
+    animation: none;
+  }
+
+  .project-card {
+    flex: none;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* =====================================================
+   SERVICES — SCROLL REVEAL
+   ===================================================== */
+
+@supports (animation-timeline: view()) {
+  .service-item {
+    animation: service-reveal linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% cover 80%;
+  }
+}
+
+@keyframes service-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   FEATURED WORK — CONTINUOUS ARTWORK ANIMATIONS
+   ===================================================== */
+
+.artwork-one .artwork-shape {
+  animation: artwork-one-motion 8s ease-in-out infinite alternate;
+}
+
+.artwork-two .artwork-shape {
+  animation: artwork-two-motion 10s ease-in-out infinite alternate;
+}
+
+.artwork-three .artwork-shape {
+  animation: artwork-three-motion 9s ease-in-out infinite alternate;
+}
+
+@keyframes artwork-one-motion {
+  0% {
+    rotate: 0deg;
+    scale: 1;
+    border-radius: 45% 55% 70% 30%;
+  }
+
+  50% {
+    rotate: 15deg;
+    scale: 1.1;
+    border-radius: 60% 40% 45% 55%;
+  }
+
+  100% {
+    rotate: -10deg;
+    scale: 1;
+    border-radius: 35% 65% 55% 45%;
+  }
+}
+
+@keyframes artwork-two-motion {
+  0% {
+    rotate: 0deg;
+    scale: 1;
+  }
+
+  50% {
+    rotate: 25deg;
+    scale: 1.12;
+  }
+
+  100% {
+    rotate: -15deg;
+    scale: 0.95;
+  }
+}
+
+@keyframes artwork-three-motion {
+  0% {
+    rotate: 0deg;
+    scale: 1;
+  }
+
+  50% {
+    rotate: 20deg;
+    scale: 1.1;
+  }
+
+  100% {
+    rotate: -12deg;
+    scale: 0.95;
+  }
+}
+
+
+/* =====================================================
+   KINETIK APPROACH — RESPONSIVE GRID FIX
+   ===================================================== */
+
+@media (max-width: 900px) {
+    .story-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .story-visual {
+        position: relative;
+        top: auto;
+    }
+}
+
+
+
+/* ACCESSIBILITY — VISUALLY HIDDEN HEADINGS */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
