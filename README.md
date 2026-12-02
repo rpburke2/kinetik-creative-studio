@@ -1,12 +1,24 @@
 # KINETIK® — Creative Technology Studio
 
+
+[**VIEW LIVE WEBSITE ↗**](https://rpburke2.github.io/kinetik-creative-studio/)
+
+[View Source Code on GitHub](https://github.com/rpburke2/kinetik-creative-studio)
+
+
 A self-initiated website concept for a modern creative technology studio.
 
 KINETIK explores the intersection of digital design, visual storytelling, and interactive experiences. The site pairs a bold visual identity with a responsive layout and motion-driven details to create a distinctive digital presence.
 
 ## Overview
 
-Designed and developed as a front-end portfolio project, KINETIK demonstrates how thoughtful visual design and clean front-end development can work together to create an engaging web experience.
+## Overview
+
+KINETIK is an independently designed and developed website concept for a fictional creative technology studio.
+
+The project involved developing the visual direction, structuring the user experience, building responsive page layouts, creating CSS-driven visual effects, and refining the experience through accessibility and cross-device testing.
+
+The result is a complete, deployed front-end experience built from the ground up using HTML and CSS.
 
 ## Features
 
@@ -27,6 +39,17 @@ Designed and developed as a front-end portfolio project, KINETIK demonstrates ho
 - CSS animations and transitions
 - CSS custom properties
 - Responsive design and media queries
+
+## Development Highlights
+
+- Built a complete multi-section website using semantic HTML5 and CSS3
+- Created responsive layouts using CSS Grid, Flexbox, and media queries
+- Developed custom animations, transitions, and geometric visual elements with CSS
+- Implemented a desktop horizontal-scrolling project showcase with a mobile-friendly layout
+- Used CSS custom properties to maintain consistent colors, spacing, and typography
+- Added reduced-motion support for accessibility
+- Tested keyboard navigation, responsive behavior, and HTML validity
+- Published the finished website using GitHub Pages
 
 ## Design Direction
 
@@ -83,4 +106,17 @@ Completed front-end portfolio concept. Further refinements and documentation may
 
 ---
 
-**Designed and developed as an independent portfolio project.**
+## Project Details
+
+| Detail | Description |
+|---|---|
+| Project Type | Independent Portfolio Project |
+| Role | Design & Front-End Development |
+| Technologies | HTML5, CSS3 |
+| Deployment | GitHub Pages |
+| Repository | [GitHub](https://github.com/rpburke2/kinetik-creative-studio) |
+| Live Demo | [View KINETIK](https://rpburke2.github.io/kinetik-creative-studio/) |
+
+---
+
+**Designed and developed independently.**
